@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LULZCRY // terminal collective</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0f14;
+      color: #c0d0e0;
+      font-family: 'Courier New', 'Fira Code', 'Menlo', monospace;
+      padding: 2rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* main glitch container */
+    .hacker-container {
+      max-width: 1000px;
+      width: 100%;
+      background: #0a0c10;
+      border: 1px solid #1f3a2f;
+      border-radius: 24px;
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+      padding: 2rem;
+      backdrop-filter: blur(1px);
+      transition: border 0.2s;
+    }
+
+    /* ascii / header */
+    .ascii {
+      font-family: monospace;
+      white-space: pre;
+      font-size: 0.7rem;
+      line-height: 1.2;
+      color: #2ecc71;
+      text-shadow: 0 0 2px #1f5a3e;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: 10px;
+      border-bottom: 1px solid #2ecc71;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+    }
+
+    .badge span {
+      color: #2ecc71;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: normal;
+      letter-spacing: -1px;
+      margin: 0.5rem 0 0.25rem;
+    }
+
+    .matrix-sub {
+      color: #7e8a8f;
+      font-size: 0.85rem;
+      margin-bottom: 2rem;
+      border-left: 2px solid #2ecc71;
+      padding-left: 1rem;
+    }
+
+    /* links — хакерские кнопки */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 2rem 0 1.8rem;
+    }
+    .social-card {
+      background: #111317;
+      border: 1px solid #2a2f36;
+      padding: 0.6rem 1.3rem;
+      border-radius: 60px;
+      text-decoration: none;
+      color: #c0d0e0;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.18s linear;
+      font-family: monospace;
+    }
+    .social-card svg {
+      width: 18px;
+      height: 18px;
+      stroke: #2ecc71;
+      stroke-width: 1.8;
+      fill: none;
+    }
+    .social-card:hover {
+      background: #1f2a22;
+      border-color: #2ecc71;
+      color: #ffffff;
+      box-shadow: 0 0 6px #2ecc7133;
+    }
+
+    /* interactive terminal */
+    .terminal {
+      background: #030507;
+      border: 1px solid #1d3a2b;
+      border-radius: 16px;
+      padding: 1rem;
+      margin: 1.5rem 0 1rem;
+      font-family: monospace;
+      font-size: 0.85rem;
+    }
+    .terminal-header {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #1f2e26;
+      padding-bottom: 8px;
+    }
+    .term-dot {
+      width: 12px;
+      height: 12px;
+      background: #2ecc71;
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+    .term-dot:nth-child(2) { background: #e6b450; }
+    .term-dot:nth-child(3) { background: #c94f4f; }
+    .terminal-output {
+      min-height: 150px;
+      max-height: 240px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 12px;
+      color: #b3e0c0;
+    }
+    .cmd-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid #1e2c24;
+      padding-top: 10px;
+      margin-top: 6px;
+    }
+    .prompt {
+      color: #2ecc71;
+      font-weight: bold;
+    }
+    .cmd-input {
+      background: transparent;
+      border: none;
+      color: #f0f0f0;
+      font-family: monospace;
+      font-size: 0.85rem;
+      flex: 1;
+      outline: none;
+      caret-color: #2ecc71;
+    }
+    .footer-note {
+      font-size: 0.7rem;
+      text-align: center;
+      margin-top: 1rem;
+      color: #4f5b62;
+    }
+    a {
+      color: #2ecc71;
+      text-decoration: none;
+    }
+    .typewriter {
+      border-right: 2px solid #2ecc71;
+    }
+  </style>
+</head>
+<body>
+<div class="hacker-container">
+  <div class="ascii">
+    ╦ ╦┌─┐┌─┐┬ ┬┌┐ ┌─┐┬─┐  ┬ ┬┌─┐┬ ┬┌─┐┌─┐┬─┐
+    ╠═╣├┤ └─┐├─┤├┴┐├┤ ├┬┘  └┬┘│ ││ │├─┘├┤ ├┬┘
+    ╩ ╩└─┘└─┘┴ ┴└─┘└─┘┴└─   ┴ └─┘└─┘┴  └─┘┴└─
+  </div>
+  <div class="badge">
+    <span> OFFSEC COLLECTIVE</span>  <span>//</span>  <span>EST. 2025</span>
+  </div>
+  <h1>LULZCRY</h1>
+  <div class="matrix-sub">
+    ➤ open-source resistance | research & consent pentesting
+  </div>
+
+  <!-- СОЦСЕТИ — замени ссылки на реальные -->
+  <div class="social-links">
+    <a href="https://github.com/lulzcry" class="social-card" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.1.68-.22.68-.48 0-.24-.01-.88-.01-1.73-2.78.6-3.37-1.2-3.37-1.2-.45-1.15-1.1-1.46-1.1-1.46-.9-.62.07-.6.07-.6.99.07 1.51 1.02 1.51 1.02.88 1.5 2.31 1.07 2.87.82.09-.64.34-1.07.62-1.32-2.2-.25-4.52-1.1-4.52-4.9 0-1.08.38-1.97 1.03-2.67-.1-.25-.45-1.26.1-2.62 0 0 .84-.27 2.75 1.02.8-.22 1.65-.33 2.5-.33.85 0 1.7.11 2.5.33 1.9-1.29 2.75-1.02 2.75-1.02.55 1.36.2 2.37.1 2.62.65.7 1.03 1.59 1.03 2.67 0 3.8-2.32 4.65-4.53 4.9.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.59.69.48C19.13 20.17 22 16.42 22 12 22 6.48 17.52 2 12 2z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <a href="https://x.com/SaPerkim" class="social-card" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M22 4.01c-.8.36-1.4.6-2.18.82.9-.54 1.6-1.4 1.92-2.42-.84.5-1.78.86-2.78 1.06-.8-.85-1.94-1.37-3.2-1.37-2.4 0-4.35 1.95-4.35 4.35 0 .34.04.67.11.99-3.62-.18-6.83-1.92-8.98-4.56-.38.65-.6 1.4-.6 2.2 0 1.51.77 2.84 1.94 3.62-.72-.02-1.4-.22-1.99-.55v.06c0 2.11 1.5 3.87 3.49 4.27-.37.1-.75.15-1.15.15-.28 0-.55-.03-.82-.08.56 1.74 2.17 3 4.08 3.03-1.5 1.17-3.38 1.87-5.43 1.87-.35 0-.7-.02-1.04-.06 1.93 1.24 4.23 1.96 6.7 1.96 8.04 0 12.44-6.66 12.44-12.44 0-.19 0-.38-.01-.57.86-.62 1.6-1.4 2.19-2.28z"/></svg>
+      <span>Twitter</span>
+    </a>
+    <a href="https://t.me/lulzcry" class="social-card" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" fill="none"/></svg>
+      <span>Telegram</span>
+    </a>
+  </div>
+
+  <!-- ИНТЕРАКТИВНЫЙ ТЕРМИНАЛ (FAKE COMMANDS) -->
+  <div class="terminal">
+    <div class="terminal-header">
+      <div class="term-dot"></div>
+      <div class="term-dot"></div>
+      <div class="term-dot"></div>
+      <span style="margin-left: 12px; opacity:0.6;">📡 lulzcry@terminal:~/interactive</span>
+    </div>
+    <div class="terminal-output" id="termOutput">
+      <span>lulzcry@hack:~$ <span style="color:#2ecc71">system_ready</span></span><br>
+      <span>⚡ type <span style="color:#fff">'help'</span> to see available commands.</span><br>
+      <span>➤ <span style="color:#6fbf8f">demo commands: whoami, date, hack, clear, matrix</span></span><br>
+    </div>
+    <div class="cmd-line">
+      <span class="prompt">lulzcry@terminal:~$</span>
+      <input type="text" class="cmd-input" id="termInput" autofocus placeholder="type a command...">
+    </div>
+  </div>
+  <div class="footer-note">
+    ⚡ <span style="color:#2ecc71">LULZCRY</span> // nothing is real, but we are.   |   gpg: 3F7E 9E8C 2A1B 4F6D
+  </div>
+</div>
+
+<script>
+  const termOutput = document.getElementById('termOutput');
+  const termInput = document.getElementById('termInput');
+
+  const commands = {
+    help: 'Available commands: whoami | date | clear | matrix | hack | social',
+    whoami: 'lulzcry (security research unit / shitpost elite)',
+    date: new Date().toString(),
+    clear: 'CLEAR_SCREEN',
+    matrix: ' The Matrix has you... follow the white rabbit. 🐇',
+    social: 'github: /lulzcry | twitter: @SaPerkim | tg: t.me/lulzcry',
+    hack: '[SIMULATED] exploit not found. But you pressed the button. <br>running `nmap -sV localhost` ...<br>All ports closed. nice try.'
+  };
+
+  function appendToTerminal(text, isError = false) {
+    const line = document.createElement('div');
+    line.innerHTML = text;
+    line.style.color = isError ? '#f28b82' : '#c0f0d0';
+    line.style.marginBottom = '4px';
+    termOutput.appendChild(line);
+    termOutput.scrollTop = termOutput.scrollHeight;
+  }
+
+  termInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      const rawCmd = termInput.value.trim().toLowerCase();
+      termInput.value = '';
+      // echo input line
+      appendToTerminal(`<span style="color:#6a8f6a">lulzcry@terminal:~$</span> ${rawCmd}`, false);
+      
+      if (rawCmd === 'clear') {
+        termOutput.innerHTML = '';
+        appendToTerminal('<span style="color:#6a8f6a">[system] screen cleared.</span>', false);
+      } 
+      else if (commands[rawCmd]) {
+        let response = commands[rawCmd];
+        if (rawCmd === 'clear') return;
+        appendToTerminal(response, false);
+      } 
+      else if (rawCmd.length === 0) {
+        // просто пустая строка
+      }
+      else {
+        appendToTerminal(`command not found: ${rawCmd}. try 'help'`, true);
+      }
+    }
+  });
+</script>
+</body>
+</html>
